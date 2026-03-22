@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Database</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <header>
+        <h1>BD/VIGNESWARA TAMIL VIDYALAYAM, HOPTON</h1>
+		<h1>Teacher Management System</h1>
+		<img src="icon.png" width="100" height="100"/>
+    </header>
+
+    <main>
+        <section id="form-container">
+            <input type="text" id="fullName" placeholder="Full Name">
+            <input type="date" id="firstAppointment" title="First Appointment Date">
+            <input type="text" id="subject" placeholder="Appointment Subject">
+            <input type="date" id="dob" title="Date of Birth">
+            <input type="text" id="contact" placeholder="Contact No">
+            
+           <div class="actions">
+				<button onclick="saveTeacher()" class="btn-save">Save Record</button>
+				<button onclick="printToPDF()" class="btn-print">Print to PDF</button>
+				<button onclick="downloadCSV()" class="btn-download">Download to Excel</button>
+			</div>
+
+			
+        </section>
+
+        <hr>
+
+        <section id="controls">
+            <input type="text" id="searchInput" onkeyup="searchTable()" placeholder="Search by name...">
+            <select id="filterSubject" onchange="filterBySubject()">
+                <option value="">All Subjects</option>
+                <option value="Math">Math</option>
+                <option value="Science">Science</option>
+                <option value="English">English</option>
+				<option value="English">ICT</option>
+            </select>
+        </section>
+
+        <table id="teacherTable">
+            <thead>
+                <tr>
+                    <th>Full Name</th>
+                    <th>Appt. Date</th>
+                    <th>Subject</th>
+                    <th>DOB</th>
+                    <th>Contact</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                </tbody>
+        </table>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
